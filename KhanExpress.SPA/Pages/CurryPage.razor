@@ -1,0 +1,25 @@
+﻿@page "/curry/{Id}"
+@using KhanExpress.SPA.Entities
+
+<img src="/images/@Curry.ImageUrl" />
+
+<h3>@Curry.Name</h3>
+
+<div>
+    <span>@Curry.Price</span>
+    <span>@Curry.IsVegetarian</span>
+    <span>@Curry.IsVegan</span>
+    <span>@Curry.IsGlutenFree</span>
+    <span>@Curry.SpiceLevel</span>
+</div>
+
+@code {
+    private Curry Curry { get; set; }
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        // I don't know how to set my curry :(
+    }
+}
