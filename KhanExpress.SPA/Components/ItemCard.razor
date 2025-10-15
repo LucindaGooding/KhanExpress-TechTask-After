@@ -1,0 +1,56 @@
+﻿@using KhanExpress.Core.Models
+@typeparam TItem where TItem : FoodItem
+
+<div class="item-card">
+    <div class="item-card-content">
+        <h5 class="item-card-title">@Item.Name</h5>
+        <p class="item-card-price">@Item.Price.ToString("C")</p>
+
+        @if (Item is Curry curry)
+        {
+            <p>
+                @for (int i = 0; i < (int)curry.SpiceLevel; i++)
+                {
+                    <span class="text-danger">&#x1F336;</span> @* Chili emoji - 🌶 *@
+                }
+            </p>
+        }
+
+        <p>@Item.Description</p>
+
+         <p class="item-card-dietary">
+            @if (Item.IsVegetarian)
+            {
+                <span>🥦 Vegetarian</span>
+            }
+            @if (Item.IsVegan)
+            {
+                <span>🌱 Vegan</span>
+            }
+            @if (Item.ContainsNuts)
+            {
+                <span>🥜 Contains Nuts</span>
+            }
+        </p>
+
+        @* <button class="btn btn-primary" @onclick="ShowDetails">View Details</button> *@
+    </div>
+
+    <img src="@Item.ImageUrl" alt="@Item.Name" class="item-card-img" />
+</div>
+
+@code {
+    [Parameter]
+    public TItem Item { get; set; } = default!;
+
+    [Parameter]
+    public EventCallback<TItem> OnItemSelected { get; set; }
+
+    // private async Task ShowDetails()
+    // {
+    //     if (OnItemSelected.HasDelegate)
+    //     {
+    //         await OnItemSelected.InvokeAsync(Item);
+    //     }
+    // }
+}

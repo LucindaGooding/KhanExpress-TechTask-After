@@ -1,0 +1,20 @@
+﻿@typeparam TItem where TItem : FoodItem
+@using KhanExpress.Core.Models
+
+<div class="d-flex flex-wrap item-list">
+    @foreach (var item in Items)
+    {
+        <ItemCard TItem="TItem" Item="item" OnItemSelected="OnItemSelected" />
+    }
+</div>
+
+@code {
+    [Parameter]
+    public List<TItem> Items { get; set; } = new();
+
+    [Parameter]
+    public EventCallback<TItem> OnItemSelected { get; set; }
+
+}
+
+

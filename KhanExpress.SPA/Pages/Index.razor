@@ -1,4 +1,34 @@
 ﻿@page "/"
+@inject KhanExpress.Data.Repositories.IFoodRepository FoodRepo
+
+<h1 class="titles main-heading">Welcome to KhanExpress</h1>
+<p class="titles sub-heading">Delicious curries, rice & naan delivered fresh!</p>
 
 
-<h1>Khan Express</h1>
+<div class="section">
+    <h2 id="curries" class="titles">Curries</h2>
+    <ItemList TItem="Curry" Items="@curries" />
+</div>
+
+<div class="section">
+    <h2 id="rices" class="titles">Rice Dishes</h2>
+    <ItemList TItem="Rice" Items="@rices" />
+</div>
+
+<div class="section">
+    <h2 id="naans" class="titles">Naan Breads</h2>
+    <ItemList TItem="Naan" Items="@naans" />
+</div>
+
+@code {
+    private List<Curry> curries = new();
+    private List<Rice> rices = new();
+    private List<Naan> naans = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        curries = await FoodRepo.GetCurriesAsync();
+        rices = await FoodRepo.GetRicesAsync();
+        naans = await FoodRepo.GetNaansAsync();
+    }
+}

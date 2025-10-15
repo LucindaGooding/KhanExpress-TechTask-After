@@ -1,36 +1,12 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">KhanExpress</a>
-        <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-    </div>
-</div>
+﻿@inject IJSRuntime JS
 
-<div class="@NavMenuCssClass nav-scrollable" @onclick="ToggleNavMenu">
-    <nav class="flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                Home
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="curries" Match="NavLinkMatch.All">
-                Currys
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="rice" Match="NavLinkMatch.All">
-                Rice
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="nan" Match="NavLinkMatch.All">
-                Naan
-            </NavLink>
-        </div>
-    </nav>
-</div>
+<nav class="sidebar d-flex flex-column justify-content-center">
+    <ul class="sidebar-links list-unstyled">
+        <li><a href="#" @onclick="ScrollToCurries" @onclick:preventDefault="true">Curries</a></li>
+        <li><a href="#" @onclick="ScrollToRices" @onclick:preventDefault="true">Rice</a></li>
+        <li><a href="#" @onclick="ScrollToNaans" @onclick:preventDefault="true">Naan</a></li>
+    </ul>
+</nav>
 
 @code {
     private bool collapseNavMenu = true;
@@ -41,4 +17,16 @@
     {
         collapseNavMenu = !collapseNavMenu;
     }
+
+    //Scroll methods for each section
+    private async Task ScrollToCurries() => await ScrollToSection("curries");
+    private async Task ScrollToRices() => await ScrollToSection("rices");
+    private async Task ScrollToNaans() => await ScrollToSection("naans");
+
+    //Scroll function
+    private async Task ScrollToSection(string id)
+    {
+        await JS.InvokeVoidAsync("scrollToSection", id, 70); //Above by 70 to show title
+    }
+
 }

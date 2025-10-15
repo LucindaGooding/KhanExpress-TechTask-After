@@ -2,6 +2,7 @@
 
 html, body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #460c2e;
 }
 
 h1:focus {
@@ -66,3 +67,141 @@ a, .btn-link {
     .blazor-error-boundary::after {
         content: "An error has occurred."
     }
+
+
+
+:root {
+    /*Colours*/
+    --gold: #ffaf51;
+    --lightGold: #f4d1a9;
+    --darkPurple: #2f061e;
+    /*Fonts*/
+    --mainFont: 'Biryani', sans-serif;
+}
+
+body {
+    font-family: var(--mainFont);
+}
+
+footer {
+    color: var(--gold);
+    margin: 10px;
+    text-align: right;
+}
+
+
+
+.sidebar {
+    width: 220px; 
+    height: 100vh; 
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    position: sticky;
+    top: 0;
+}
+
+
+.sidebar-links {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    gap: 1.5rem; 
+    padding: 0;
+    margin: 0; 
+}
+
+.sidebar-links a {
+color: var(--gold);
+text-decoration: none;
+font-size: 1.3rem;
+font-weight: bold;
+cursor: pointer;
+transition: color 0.2s;
+}
+
+.sidebar-links a:hover {
+    color: var(--lightGold);
+}
+
+
+
+.titles {
+    color: var(--gold);
+}
+
+.main-heading {
+    font-size: 4rem;
+    text-align: right;
+}
+
+.sub-heading {
+    font-size: 1.5rem;
+    text-align: right;
+}
+
+
+.item-list {
+    display: flex;
+    flex-direction: column; /* Stack vertically */
+    gap: 1.5rem; /* Space between cards */
+    width: 80%;
+    justify-content: center;
+}
+
+.item-card {
+    display: flex; /* Horizontal layout */
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    padding: 1rem;
+    margin: 0 auto 1rem auto;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    background-color: var(--lightGold);
+    color: var(--darkPurple);
+}
+
+.item-card-content {
+    flex: 1; /* Text section fills the space */
+    text-align: left;
+}
+
+.item-card img {
+    width: 40%; 
+    height: auto;
+    border-radius: 4px;
+    margin-left: 1rem; /* Space between text and image */
+}
+
+.item-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.item-card-title {
+    font-weight: bold;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.item-card-price {
+    font-weight: bold;
+}
+
+.item-card-dietary {
+    font-weight: lighter;
+    font-style: italic;
+    margin-right: 0.5rem;
+}
+
+.item-card-dietary span {
+    margin-right: 0.5rem; /* Space between each label */
+}
+
+
+.section {
+    padding: 20px 0 20px 0;
+}
