@@ -1,3 +1,24 @@
+# Notes from the Developer (me)
+
+I completed this tech task for a previous job interview for the role of 'Senior Software Developer'. 
+## Feedback
+
+It was received with positive feedback:
+
+"[redacted] and I just wanted to say how much we enjoyed meeting you. Your code test was truly outstanding — it went far beyond what we expected, and we were both really impressed by your creativity, design thinking, and the level of detail in your documentation. It was exceptional work."
+
+## Tech Stack & Skills
+
+- C#
+- .NET 8
+- Blazor
+- HTML, CSS, JS
+- EF
+- XUnit
+- SOLID & Clean Code
+- Object Oriented Programming
+- UX/UI
+
 # The Tech Task Spec
 
 ## Background
